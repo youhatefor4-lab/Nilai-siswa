@@ -11,14 +11,22 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Pull stable Buildozer image and tag as latest
+        run: |
+              docker pull kivy  buildozer:stable
+              docker tag kivy/buildozer:stable kivy/buildozer:latest
       - name: Build with Buildozer
         uses: ArtemSBulgakov/buildozer-action@v1
         with:
-          command: buildozer android debug
-
+            command: buildozer android debug
+      - name: Build with Buildozer
+        uses: ArtemSBulgakov/buildozer-action@v1
+        with:
+            command: buildozer android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: apk
-          path: bin/*.apk
+            name: apk
+            path: bin/*.apk
